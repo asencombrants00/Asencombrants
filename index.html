@@ -869,35 +869,12 @@ form.addEventListener("submit", async function(event) {
   }
 
   event.preventDefault();
-  const submitButton = form.querySelector(".submit");
-  const originalButtonText = submitButton?.textContent || "Envoyer ma demande de devis";
-  if (submitButton?.disabled) return;
-  if (submitButton) { submitButton.disabled = true; submitButton.textContent = "Envoi en cours..."; }
-  let saved = false;
-  const controller = new AbortController();
-  const timeout = setTimeout(() => {
-    controller.abort();
-    if (submitButton) { submitButton.disabled = false; submitButton.textContent = originalButtonText; }
-    showError("Le serveur de messagerie ne répond pas. L’envoi n’a pas pu être confirmé.");
-  }, 15000);
+  fillHiddenFields();
+  document.getElementById("nextUrl").value = "https://asencombrants.fr/merci.html";
   try {
-    fillHiddenFields();
-    const data = new FormData(form);
-    const savePromise = saveRequestToAdmin().then(value => { saved = value; }).catch(error => console.error(error));
-    const response = await fetch("https://formsubmit.co/ajax/asencombrants@proton.me", {
-      method: "POST", headers: { Accept: "application/json" }, body: data, signal: controller.signal
-    });
-    const result = await response.json();
-    if (!response.ok || String(result.success) !== "true") throw new Error("FormSubmit indisponible");
-    await Promise.race([savePromise, new Promise(resolve => setTimeout(resolve, 1000))]);
-    window.location.assign(document.getElementById("nextUrl").value);
-  } catch (error) {
-    console.error("Envoi du devis :", error);
-    showError(saved ? "Demande enregistrée dans notre administration, mais notification e-mail non confirmée. Merci de ne pas renvoyer votre demande." : "Envoi non confirmé. Veuillez nous contacter directement.");
-  } finally {
-    clearTimeout(timeout);
-    if (submitButton) { submitButton.disabled = saved; submitButton.textContent = saved ? "Demande enregistrée" : originalButtonText; }
-  }
+    await Promise.race([saveRequestToAdmin(), new Promise(resolve => setTimeout(resolve, 1200))]);
+  } catch (error) { console.error("Sauvegarde administration :", error); }
+  HTMLFormElement.prototype.submit.call(form);
 });
 
 function showSuccess() { const params = new URLSearchParams(window.location.search); if (params.get("success") === "1") { document.getElementById("successBox").style.display = "block"; showPage("devis", { updateHash: false, scroll: false }); window.history.replaceState({}, document.title, window.location.pathname + "#devis"); } } 
