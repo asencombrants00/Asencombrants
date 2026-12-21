@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,800&family=DM+Sans:wght@400;500;600;700;800;900&display=swap');
 :root{--red:#df101e;--black:#181a1f;--shadow:0 6px 25px #1824380b;--radius:14px}
 body{background:white;color:var(--black)}
 .wrap{width:88%;max-width:1280px;margin:auto}
@@ -94,3 +95,100 @@ nav{display:none}nav.open{display:grid;position:absolute;top:100%;left:0;backgro
 #categoryTabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:7px}.tab{white-space:nowrap}
 #itemsGrid{max-height:330px}.finish .submit{background:var(--red);color:white;text-transform:none;border-radius:10px;margin:0}
 }
+
+:root{--red:#d80c20;--black:#151517;--gray:#626269;--border:#e4e4e7;--shadow:0 6px 24px #15151708;--radius:18px}
+body,input,select,textarea,button{font-family:"DM Sans",system-ui,sans-serif}
+body{-webkit-font-smoothing:antialiased}
+.wrap,#quoteForm,#categoryTabs{width:min(92%,1260px);margin-inline:auto}
+.bar{height:80px;gap:22px}
+.mark{display:flex;align-items:center;gap:5px}
+.mark img{width:69px}
+.mark span{font:italic 800 24px/1 'Barlow Condensed',Arial,sans-serif;text-transform:uppercase;letter-spacing:-.03em}
+.mark b{color:var(--red)}
+nav{gap:clamp(16px,1.8vw,32px)}
+nav a{font-size:14px}
+nav a.current:after{display:none}
+.bar .action{height:44px;padding-inline:16px;border-radius:11px;gap:8px;font-size:14px}
+.bar .action svg:first-child{display:block;width:18px}
+#navQty{font-size:13px;min-width:21px;padding:1px 5px}
+#accueil{isolation:isolate;position:relative;text-align:center;padding:35px 0 64px;overflow:hidden;background:radial-gradient(ellipse at 50% 116%,#65152088,transparent 58%),#121214}
+#accueil:before{content:'';position:absolute;inset:0;background:radial-gradient(#fff2 .9px,transparent 1px) 0 0/19px 19px;mask-image:linear-gradient(90deg,black,transparent 35% 65%,black);z-index:-1}
+#accueil .kicker{justify-content:center;letter-spacing:1.6px;font-size:12px}
+#accueil .kicker svg{color:#ff4351;width:17px}
+#accueil h1{font:italic 800 clamp(44px,5.6vw,84px)/.97 "Barlow Condensed",Impact,"Arial Narrow",sans-serif;letter-spacing:-.025em;text-transform:uppercase;margin:16px auto}
+#accueil h1 span{display:block;color:#ff3343}
+#accueil p{color:#eee;font-size:17px;line-height:1.45}
+.plan{position:absolute;z-index:-1;top:48%;transform:translateY(-50%);width:min(25vw,389px);height:auto;color:#737377;stroke-width:1.5}
+.plan .accent{stroke:#f73545;stroke-width:2.4}
+.laundry{left:-1%}.sofa{right:-2%}
+#devis{padding:0 0 58px;background:#f6f6f7;scroll-margin-top:135px}
+.lookup{width:min(92%,750px);margin:0 auto -6px;position:relative;transform:translateY(-50%);border:1px solid #e6e5e5;background:white;box-shadow:0 9px 26px #25141614;padding:9px 9px 9px 22px;display:flex;align-items:center;gap:13px;border-radius:17px}
+.lookup svg{color:#717179;width:23px;height:23px}
+#searchInput{padding:0;border:0;border-radius:0;font-size:16px;flex:1;min-width:0;margin:0;box-shadow:none;background:white;color:#141415;outline:none}
+.lookup:focus-within{box-shadow:0 0 0 3px #f54456}
+#find{border:0;cursor:pointer;font-weight:700}
+#categoryTabs{display:flex;flex-wrap:nowrap;gap:9px;overflow-x:auto;margin-block:0 20px;padding:2px 0 5px;scrollbar-width:thin}
+#categoryTabs .tab{font-size:13px;font-weight:700;flex:1 0 auto;min-width:82px;padding:14px 10px 12px;border-radius:14px;display:flex;flex-direction:column;align-items:center;gap:8px;line-height:1.2;color:#29292c}
+.tab svg{height:26px;width:26px;stroke-width:1.65}
+#categoryTabs .tab:hover{background:#fff5f6;color:var(--red)}
+#categoryTabs .tab.active{background:var(--red);color:white;border-color:var(--red)}
+#devis .card{padding:24px}
+#devis .card h3,#panier h3{font-size:23px;letter-spacing:-.035em;font-weight:800}
+.num{width:29px;height:29px;font-size:16px;border-radius:9px;background:#ffeaec;color:var(--red)}
+#found{margin-left:auto;font-size:13px;color:#686872;letter-spacing:0;font-weight:500}
+#itemsGrid{scrollbar-width:thin;scrollbar-color:#bdbdc4 transparent;gap:10px;max-height:380px}
+.item{border-radius:13px;padding:14px}
+.item-name{font-size:15px;font-weight:700}
+.item-cat{font-size:13px}
+.qty button{font:600 19px/1 "DM Sans",sans-serif;border-radius:9px}
+.qty button.plus:hover,.submit:hover{background:#ae0315}
+#panier{background:radial-gradient(ellipse at 110% -10%,#4c1a21,transparent 45%),#18181b;padding:24px}
+#panier h3 svg{color:#ff4454;width:24px;height:24px}
+#summaryQty{background:#ffffff1a;color:white;font-size:14px}
+.cart{margin:0}
+#panier .price-box{padding:12px 16px;margin:12px 0}
+#panier .price-label{font-size:14px;font-weight:600;color:white;text-transform:none;letter-spacing:0}
+.summary-line,.small,.empty{color:#d4d4d8}
+.summary-line strong{color:white}
+#panier .submit,.finish .submit{font-size:16px;font-weight:700;border-radius:11px}
+#presentation{background:#161619;color:white}
+#presentation p{color:#dedee1}
+#presentation .kicker{color:#ff5261}
+#portefeuille{max-width:1260px;width:92%;padding:64px 0}
+#portfolioSectionTitle{text-transform:none;letter-spacing:-.04em}
+.portfolio-tab,.mail-submit{box-shadow:none;border-radius:11px;font-weight:700;text-transform:none}
+.portfolio-card{background:#f6f6f7;box-shadow:none;border:0}
+.portfolio-card p{font-weight:500;margin:0}
+.portfolio-card h3{color:var(--black)}
+.duo h2{font-weight:800}
+#contact{padding-top:56px}
+footer{background:#131315}
+:focus-visible{outline:3px solid #4285cf;outline-offset:2px}
+@media(max-width:1190px){.mark span{display:none}.bar{gap:12px}}
+@media(max-width:1010px){.bar{height:70px}.mark span{display:inline}.plan{width:23vw}.bar .telephone{margin-left:auto}.bar .action{margin-left:0}#devis .card{padding:18px}#panier{padding:20px}}
+@media(max-width:700px){
+.bar .action{margin-left:auto;padding-inline:11px;gap:6px;font-size:13px;height:40px}
+.bar{gap:6px;height:65px}.mark img{width:54px}.mark span{font-size:19px}
+#accueil{padding:30px 0 54px}
+#accueil h1{font-size:clamp(30px,8.65vw,55px);margin:14px auto}
+#accueil p{font-size:15px;max-width:330px;margin:auto}
+#accueil .kicker{font-size:10px}
+.plan{display:none}
+.lookup{padding:7px 7px 7px 14px;gap:8px;border-radius:14px}
+.lookup svg{width:19px}
+#find{font-size:13px;padding:0 12px;height:43px}
+#categoryTabs{gap:7px;margin-bottom:10px}
+#categoryTabs .tab{padding:10px;min-width:74px;font-size:12px}
+.tab svg{width:22px;height:22px}
+#devis .card{padding:14px}
+#devis .card h3,#panier h3{font-size:19px}
+#found{font-size:11px}
+#itemsGrid{max-height:325px;grid-template-columns:1fr}
+.item{padding:11px;gap:6px}
+.item-name{font-size:14px}
+#quoteForm{gap:15px}
+.finish .small{color:#5d5d65}
+#devis{padding-bottom:32px}
+#portefeuille{padding:40px 0}
+}
+@media(max-width:405px){.mark span{display:none}#found{display:none}.lookup svg{display:none}}
