@@ -1,0 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&family=Barlow+Condensed:ital,wght@1,800&display=swap');
+:root{--red:#d80c20;--black:#151517;--light:#f5f5f7;--shadow:0 6px 20px #1112;--border:#e4e4e8}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--black)}
+[hidden]{display:none!important}
+.login-shell{min-height:100vh;min-height:100svh;grid-template-columns:1fr minmax(365px,465px);gap:7vw;padding:6vh max(6vw,(100vw - 1140px)/2);background:radial-gradient(ellipse at 30% 120%,#94132988,transparent 58%),radial-gradient(#ffffff12 .9px,transparent 1px) 0 0/19px 19px,#141416}
+.welcome{display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;color:white;width:100%;gap:38px}
+.wordmark,.return-site{color:white;text-decoration:none}
+.wordmark{display:flex;align-items:center;gap:12px;font:italic 800 29px/1 'Barlow Condensed',Arial,sans-serif}
+.welcome-copy h1{font:italic 800 clamp(60px,7vw,100px)/.95 'Barlow Condensed',Arial,sans-serif;letter-spacing:-.03em;text-transform:uppercase;margin:16px 0}
+.welcome-copy em{color:#ff4050}
+.welcome-copy p:last-child{font-size:18px;line-height:1.55;max-width:380px;color:#dedee1}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:#ff6b74}
+.return-site{font-size:15px;color:#ede4e5}
+.login-card{padding:clamp(25px,3vw,42px);position:relative}
+.login-card h2{margin:21px 0 10px;font-size:32px;line-height:1.1;letter-spacing:-.045em}
+#accessHelp{line-height:1.5;margin:0}
+.lock{display:grid;place-items:center;background:#ffedf0;border-radius:16px;width:54px;height:54px;color:var(--red)}
+.steps{position:absolute;top:51px;right:36px;display:flex;gap:6px}
+.steps i{width:26px;height:5px;border-radius:10px;background:#ededee}
+.steps i:first-child,.verify .steps i{background:var(--red)}
+.stack label{font-size:14px}
+.stack input{padding:14px;border:1px solid #d5d5da;border-radius:12px;font-size:16px;min-width:0}
+.stack input:focus{border-color:var(--red);outline:3px solid #ffebed}
+#ownerCode{font-size:22px;letter-spacing:.22em;text-align:center}
+.button{border-radius:12px}
+.button.primary{font-weight:750}
+.login-card .primary{min-height:51px;font-size:16px}
+.subtle{border:none;background:none;cursor:pointer;color:var(--red);font-size:14px;font-weight:750}
+.login-card .access-note{font-size:13px;border-top:1px solid #eee;margin:20px 0 0;padding-top:18px;text-align:center}
+.sidebar{background:linear-gradient(165deg,#1d1d21,#121215 75%,#3b0a15);overflow:auto}
+#adminNav button{font-weight:600}
+.admin-main{max-width:1560px;width:100%;margin:auto;margin-top:0}
+.topbar{margin:10px 0 24px}
+.topbar h1{letter-spacing:-.04em}
+#repoAccess{margin:0 0 20px;padding:16px}
+#repoAccess summary{cursor:pointer;font-weight:750}
+#repoAccess p{color:#52535b}
+#mobileExit{display:none}
+.panel,.stat-card{box-shadow:0 2px 6px #16161905}
+.stats-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.stat-card{padding:18px}
+.stat-card span{font-weight:650}
+.stat-card strong{font-size:36px;letter-spacing:-.05em}
+.dash-hero{position:relative;overflow:hidden;border-radius:22px;color:white;background:linear-gradient(105deg,#17171b 35%,#17171bdf 55%,#1111),url('../chantier-2.webp') right 30%/52% auto no-repeat,#141416;padding:clamp(24px,4vw,55px)}
+.dash-hero h2{font-size:clamp(30px,4vw,55px);max-width:510px;line-height:1.04;letter-spacing:-.05em;margin:16px 0}
+.dash-hero p{max-width:405px;color:#eee;line-height:1.5;margin-bottom:26px}
+#seasonPanel{padding:clamp(15px,3vw,34px);background:#19191d;color:white;border:0}
+#seasonPanel h2{font-size:clamp(24px,3vw,36px);letter-spacing:-.04em;margin:7px 0 0}
+#seasonPanel .help{font-size:13px;margin:12px 0 0}
+#seasonPanel .season-preview{margin:26px 0 16px}
+.decor-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.decor-head a{color:white;text-decoration:none;font-size:14px}
+.season-options button{min-height:76px}
+.season-options button[aria-pressed=true]{outline-color:#ff5966}
+#publishSeason{min-height:46px}
+@media(max-width:1100px){.stats-grid{grid-template-columns:repeat(3,1fr)}.season-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+.login-shell{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:28px 16px}
+.welcome{align-self:center;max-width:500px;gap:12px;flex-direction:row;align-items:center}
+.welcome-copy{display:none}.wordmark{font-size:20px;gap:6px}.wordmark img{width:42px;height:42px}
+.return-site{font-size:12px}
+#mobileExit{display:inline-flex}
+.topbar{gap:10px}.top-actions{flex-wrap:wrap}
+.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dash-hero{background:#19191d}
+#seasonPanel output{margin:0}
+#publishSeason{width:100%}
+}

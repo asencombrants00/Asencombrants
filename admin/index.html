@@ -5,45 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>Administration — AS Encombrants</title>
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="admin.css?v=26dec">
+<link rel="stylesheet" href="../seasonal/themes.css?v=1">
+  <link rel="stylesheet" href="console.css?v=1">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../favicon-192x192.png">
 </head>
 <body>
   <div id="loginView" class="login-shell">
+    <div class="welcome">
+      <a href="../" class="wordmark"><img src="../favicon-192x192.png" width="64" height="64" alt=""> AS ENCOMBRANTS</a>
+      <div class="welcome-copy">
+        <p class="eyebrow">Espace propriétaire</p>
+        <h1>Votre site,<br><em>à votre main.</em></h1>
+        <p>Décorez la vitrine, présentez vos chantiers et préparez vos devis.</p>
+      </div>
+      <a href="../" class="return-site">← Retour au site</a>
+    </div>
     <section class="login-card">
-      <div class="admin-logo">AS</div>
-      <h1>Administration AS Encombrants</h1>
-      <p>Cette page n’est liée nulle part sur le site public. Connecte-la à ton dépôt GitHub pour modifier le site.</p>
-
+      <div class="lock"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="12" rx="4"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"/></svg></div>
+      <div class="steps" aria-hidden="true"><i></i><i></i></div>
+      <h2 id="accessTitle">Connexion</h2>
+      <p id="accessHelp">Saisissez vos identifiants pour recevoir votre code par e-mail.</p>
       <form id="loginForm" class="stack">
-        <label>Compte GitHub
-          <input id="ownerInput" autocomplete="username" value="asencombrants00" required>
-        </label>
-        <label>Nom du dépôt
-          <input id="repoInput" value="as-devis-speed" required>
-        </label>
-        <label>Branche
-          <input id="branchInput" value="main" required>
-        </label>
-        <label>Clé GitHub personnelle
-          <input id="tokenInput" type="password" autocomplete="current-password" placeholder="github_pat_..." required>
-        </label>
-        <p class="help">La clé reste uniquement dans cet onglet du navigateur. Elle n’est jamais enregistrée dans ton site.</p>
-        <button class="button primary" type="submit">Se connecter à GitHub</button>
-        <div id="loginStatus" class="status" aria-live="polite"></div>
+        <label>Adresse e-mail<input id="ownerMail" type="email" autocomplete="username" required></label>
+        <label id="passwordRow">Mot de passe<input id="ownerPass" type="password" maxlength="128" autocomplete="current-password" required></label>
+        <button id="start" class="button primary">Recevoir mon code →</button>
+        <button type="button" class="subtle" id="switchSetup">Première connexion</button>
       </form>
+      <form id="verifyForm" class="stack" hidden>
+        <label>Code reçu par e-mail<input id="ownerCode" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code" placeholder="00000000" required></label>
+        <label id="newPassRow" hidden>Créer mon mot de passe<input type="password" id="newPass" autocomplete="new-password" minlength="14" maxlength="128"><small>Au moins 14 caractères</small></label>
+        <button class="button primary" id="finishLogin">Ouvrir la console</button>
+        <button type="button" class="subtle" id="restart">Recommencer</button>
+      </form>
+      <div id="loginStatus" class="status" role="status"></div>
+      <p class="access-note">Accès privé · Vérification en deux étapes</p>
     </section>
   </div>
-
   <div id="appView" class="app-shell hidden">
     <aside class="sidebar">
       <div class="sidebar-brand">
         <div class="admin-logo small">AS</div>
-        <div><strong>AS Encombrants</strong><span>Administration GitHub</span></div>
+        <div><strong>AS Encombrants</strong><span>Espace propriétaire</span></div>
       </div>
       <nav id="adminNav">
-        <button data-tab="dashboard" class="active">Tableau de bord</button>
+        <button data-tab="dashboard" class="active">Vue d’ensemble</button>
+        <button data-tab="decor">Décorations</button>
         <button data-tab="requests">Demandes clientes <span id="requestsNavCount" class="nav-count hidden">0</span></button>
-        <button data-tab="portfolio">Portefeuille</button>
+        <button data-tab="portfolio">Réalisations</button>
         <button data-tab="objects">Objets et tarifs</button>
         <button data-tab="site">Textes du site</button>
         <button data-tab="quotes">Préparer un devis</button>
@@ -57,10 +67,10 @@
     <main class="admin-main">
       <header class="topbar">
         <div>
-          <h1 id="pageTitle">Tableau de bord</h1>
+          <h1 id="pageTitle">Vue d’ensemble</h1>
           <p id="repoLabel"></p>
         </div>
-        <div class="top-actions">
+        <div class="top-actions"><button type="button" id="mobileExit" class="button secondary">Déconnexion</button>
           <span id="dirtyBadge" class="badge hidden">Modifications non publiées</span>
           <button id="reloadButton" class="button secondary">Recharger</button>
           <button id="publishButton" class="button primary">Publier sur GitHub</button>
@@ -68,6 +78,11 @@
       </header>
       <div id="globalStatus" class="status global" aria-live="polite"></div>
 
+      <details id="repoAccess" class="panel">
+        <summary>Publication du catalogue sur GitHub</summary>
+        <p>Pour modifier les fichiers du catalogue, connectez le dépôt AS Encombrants avant toute modification. Aucune clé GitHub n’est nécessaire pour les décorations.</p>
+        <form id="repoForm" class="stack"><label>Clé GitHub limitée au dépôt<input type="password" id="tokenInput" autocomplete="off" required></label><button class="button secondary">Connecter le catalogue</button></form>
+      </details>
       <section id="tab-dashboard" class="tab-panel active">
         <div class="stats-grid">
           <article class="stat-card"><span>Catégories</span><strong id="statCategories">0</strong></article>
@@ -76,18 +91,24 @@
           <article class="stat-card"><span>Objets actifs</span><strong id="statObjects">0</strong></article>
           <article class="stat-card"><span>Nouvelles demandes</span><strong id="statRequests">0</strong></article>
         </div>
-        <article class="panel">
-          <h2>Comment ça marche ?</h2>
-          <ol class="simple-steps">
-            <li>Tu modifies les catégories, les photos, les objets ou les textes.</li>
-            <li>Tu cliques sur <strong>Publier sur GitHub</strong>.</li>
-            <li>GitHub Pages remet le site à jour automatiquement.</li>
-          </ol>
-          <div class="warning"><strong>Important :</strong> ne mets jamais ta clé GitHub directement dans un fichier du site. Saisis-la seulement sur cet écran de connexion.</div>
+        <article class="dash-hero">
+          <span class="eyebrow">AS Encombrants</span>
+          <h2>La vitrine au fil des saisons</h2>
+          <p>Prévisualisez les sept décors animés et choisissez celui qui accueillera vos visiteurs.</p>
+          <button type="button" class="button primary" id="toDecor">Choisir un décor →</button>
         </article>
       </section>
-
-
+      <section id="tab-decor" class="tab-panel">
+        <article class="panel" id="seasonPanel">
+          <div class="decor-head"><div><span class="eyebrow">Vitrine publique</span><h2>Décorations du site</h2></div>
+          <a href="../" target="_blank" rel="noopener">Voir le site ↗</a></div>
+          <p>Choisissez une ambiance et vérifiez le rendu avant de publier.</p>
+          <div class="season-options" role="group" aria-label="Thème de la bannière"></div>
+          <div class="season-preview"></div>
+          <div class="decor-head"><output aria-live="polite"></output><button type="button" class="button primary" id="publishSeason" disabled>Publier la bannière</button></div>
+          <p class="help">Cette publication s’applique à tous les visiteurs. Les pages déjà ouvertes se mettent à jour en une minute environ.</p>
+        </article>
+      </section>
       <section id="tab-requests" class="tab-panel">
         <div class="section-heading">
           <div><h2>Demandes clientes</h2><p>Les demandes restent envoyées par mail et apparaissent aussi ici.</p></div>
@@ -228,10 +249,11 @@
     </main>
   </div>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
-  <script src="admin.js?v=20260712-brevo1"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+  <script src="../seasonal/config.js?v=1"></script>
+  <script src="../seasonal/themes.js?v=1"></script>
+  <script src="admin.js?v=as-console1"></script>
 </body>
 </html>

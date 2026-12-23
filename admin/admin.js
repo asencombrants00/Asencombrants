@@ -89,6 +89,8 @@ function getRepoApiPath(filePath) {
 }
 
 async function githubApi(path, options = {}) {
+  await confirmAdmin();
+  if(!state.token){$('#repoAccess').open=true;throw Error('Connectez le catalogue GitHub avant de publier.')}
   const response = await fetch(`https://api.github.com${path}`, {
     ...options,
     headers: {
@@ -143,7 +145,7 @@ async function loadRepositoryData() {
   state.selectedCategoryId = parsed.portfolio.categories[0]?.id || '';
   clearDirty();
   renderEverything();
-  await restoreRequestsSession();
+
 }
 
 async function saveRepositoryData(commitMessage = 'Mise à jour du site depuis l’administration') {
@@ -255,7 +257,7 @@ function renderEverything() {
   renderSiteForm();
   renderQuoteEditor();
   renderRequestsSetup();
-  $('#repoLabel').textContent = `${state.owner}/${state.repo} — branche ${state.branch}`;
+  $('#repoLabel').textContent = state.token ? 'Catalogue connecté · GitHub' : 'asencombrants.fr · Session privée';
 }
 
 function renderDashboard() {
@@ -267,7 +269,7 @@ function renderDashboard() {
   $('#statProjects').textContent = projects.length;
   $('#statMedia').textContent = media.length;
   $('#statObjects').textContent = currentObjects().filter(item => item.visible !== false).length;
-  const newRequests = state.requests.filter(item => ['new', 'review'].includes(item.status || 'new')).length;
+  const newRequests = !state.requestsConnected ? '—' : state.requests.filter(item => ['new', 'review'].includes(item.status || 'new')).length;
   if ($('#statRequests')) $('#statRequests').textContent = newRequests;
   if ($('#requestsNavCount')) {
     $('#requestsNavCount').textContent = newRequests;
@@ -277,12 +279,17 @@ function renderDashboard() {
 
 function setActiveTab(tab) {
   state.activeTab = tab;
+  const catalog=['objects','site','portfolio','requests','quotes'].includes(tab);
+  $('#repoAccess').hidden=!catalog;
+  $('#publishButton').hidden=!catalog;
+  $('#reloadButton').hidden=!catalog;
+  window.scrollTo(0,0);
   $$('#adminNav button').forEach(button => button.classList.toggle('active', button.dataset.tab === tab));
   $$('.tab-panel').forEach(panel => panel.classList.toggle('active', panel.id === `tab-${tab}`));
   const titles = {
-    dashboard: 'Tableau de bord',
+    dashboard: 'Vue d’ensemble', decor:'Décorations',
     requests: 'Demandes clientes',
-    portfolio: 'Portefeuille',
+    portfolio: 'Réalisations',
     objects: 'Objets et tarifs',
     site: 'Textes du site',
     quotes: 'Préparer un devis',
@@ -649,7 +656,7 @@ function getRequestsClient() {
   if (!state.requestsClient || state.requestsClientSignature !== signature) {
     state.requestsClient = window.supabase.createClient(url, key, {
       auth: {
-        persistSession: true,
+        persistSession: false,
         autoRefreshToken: true,
         detectSessionInUrl: false,
         storageKey: 'as-encombrants-demandes-auth',
@@ -1444,39 +1451,117 @@ async function sendQuoteToClient() {
   }
 }
 
-async function connect() {
-  state.owner = $('#ownerInput').value.trim();
-  state.repo = $('#repoInput').value.trim();
-  state.branch = $('#branchInput').value.trim() || 'main';
-  state.token = $('#tokenInput').value.trim();
-  const loginStatus = $('#loginStatus');
-  setStatus(loginStatus, 'Connexion et chargement du site…');
-  try {
-    localStorage.setItem('asAdminRepo', JSON.stringify({ owner: state.owner, repo: state.repo, branch: state.branch }));
-    sessionStorage.setItem('asAdminToken', state.token);
-    await loadRepositoryData();
-    $('#loginView').classList.add('hidden');
-    $('#appView').classList.remove('hidden');
-    setStatus(loginStatus, '');
-    setGlobalStatus('Connexion réussie.', 'success');
-  } catch (error) {
-    setStatus(loginStatus, `Connexion impossible : ${error.message}`, 'error');
+let adminSession='', expiry=0, challengeId='', setupMode=false;
+const authStatus=(message,type='')=>setStatus($('#loginStatus'),message,type);
+async function adminApi(payload){
+  const res=await fetch(window.AS_DECOR_URL,{method:'POST',cache:'no-store',credentials:'omit',
+    headers:{'Content-Type':'application/json'},body:JSON.stringify({...payload,session:adminSession})});
+  const body=await res.json();
+  if(!res.ok){
+    if(res.status===401 && adminSession) lockAdmin();
+    throw Error(body.error || 'Connexion indisponible.');
   }
+  return body;
 }
-
-function logout() {
-  sessionStorage.removeItem('asAdminToken');
-  state.token = '';
-  state.data = null;
-  state.requestsConnected = false;
-  state.requests = [];
-  state.selectedRequestId = '';
-  $('#tokenInput').value = '';
+function resetAccess(setup){
+  setupMode=setup;
+  challengeId='';
+  $('#loginForm').hidden=false;
+  $('#verifyForm').hidden=true;
+  $('#verifyForm').reset();
+  $('#ownerPass').value='';
+  $('#passwordRow').hidden=setup;
+  $('#ownerPass').required=!setup;
+  $('#accessTitle').textContent=setup?'Première connexion':'Connexion';
+  $('#accessHelp').textContent=setup?'Confirmez votre adresse propriétaire pour créer votre mot de passe.':'Saisissez vos identifiants pour recevoir votre code par e-mail.';
+  $('#switchSetup').textContent=setup?'J’ai déjà un mot de passe':'Première connexion';
+  $('.login-card').classList.remove('verify');
+  authStatus('');
+}
+async function submitAccess(event){
+  event.preventDefault();
+  const btn=event.target.querySelector('.primary');
+  btn.disabled=true;
+  authStatus('Vérification en cours…');
+  try{
+    if(event.target.id==='loginForm'){
+      const setup=setupMode;
+      const result=await adminApi({action:'start',email:$('#ownerMail').value.trim(),password:$('#ownerPass').value,setup});
+      if(setup!==setupMode)return;
+      challengeId=result.challenge;
+      $('#loginForm').hidden=true;
+      $('#verifyForm').hidden=false;
+      $('#newPassRow').hidden=!setup;
+      $('#newPass').required=setup;
+      $('#accessTitle').textContent='Vérifiez votre boîte mail';
+      $('#accessHelp').textContent='Saisissez le code à 8 chiffres reçu sur votre adresse propriétaire. Il est valable 10 minutes.';
+      $('#finishLogin').textContent=setup?'Créer mon mot de passe':'Ouvrir la console';
+      $('.login-card').classList.add('verify');
+      $('#ownerCode').focus();
+      authStatus('');
+    }else{
+      const result=await adminApi({action:'verify',challenge:challengeId,code:$('#ownerCode').value,password:$('#newPass').value});
+      resetAccess(false);
+      if(result.created){authStatus('Mot de passe créé. Connectez-vous pour accéder à la console.','success');return}
+      if(!result.session || !result.expires)throw Error('Session indisponible.');
+      adminSession=result.session;
+      expiry=result.expires;
+      await openConsole();
+    }
+  }catch(e){authStatus(e.message,'error')}
+  finally{btn.disabled=false;$('#ownerPass').value=''}
+}
+function lockAdmin(){
+  adminSession='';
+  state.token='';
+  clearDirty();
   $('#appView').classList.add('hidden');
-  $('#loginView').classList.remove('hidden');
-  setGlobalStatus('');
+  location.replace(location.pathname+'?connexion');
 }
-
+async function logout(){
+  if(state.dirty && !confirm('Quitter sans publier vos modifications ?'))return;
+  try{await adminApi({action:'logout'})}finally{lockAdmin()}
+}
+async function openConsole(){
+  state.owner='asencombrants00';
+  state.repo='Asencombrants';
+  state.branch='main';
+  setTimeout(lockAdmin,Math.max(0,expiry-Date.now()));
+  $('#loginView').classList.add('hidden');
+  $('#appView').classList.remove('hidden');
+  $('#repoLabel').textContent='asencombrants.fr · Session privée';
+  try{
+    const response=await fetch(window.AS_DECOR_URL,{cache:'no-store'});
+    if(!response.ok)throw Error();
+    window.ASBanners.load(await response.json(),async banner=>{
+      const result=await adminApi({action:'publish',banner});
+      if(result.banner!==banner)throw Error('Publication non confirmée.');
+      try{localStorage.setItem('as.public.banner',JSON.stringify(banner))}catch{}
+    });
+  }catch{window.ASBanners.unavailable()}
+  try{
+    const r=await fetch('../data/site-data.json',{cache:'no-store'});
+    if(!r.ok)throw Error();
+    state.data=await r.json();
+    state.selectedCategoryId=state.data.portfolio.categories[0]?.id||'';
+    renderEverything();
+  }catch{setGlobalStatus('Catalogue inaccessible. Rechargez la console.','error')}
+}
+async function confirmAdmin(){
+  if(!adminSession||Date.now()>=expiry)throw Error('Reconnectez-vous à la console.');
+  await adminApi({action:'status'});
+}
+async function connect(event){
+  event.preventDefault();
+  if(state.dirty && !confirm('Charger le catalogue GitHub et remplacer les modifications locales ?'))return;
+  state.token=$('#tokenInput').value.trim();
+  $('#tokenInput').value='';
+  try{
+    await loadRepositoryData();
+    $('#repoAccess').open=false;
+    setGlobalStatus('Catalogue connecté à GitHub.','success');
+  }catch(error){state.token='';setGlobalStatus(error.message,'error')}
+}
 async function reloadFromGitHub() {
   if (state.dirty && !confirm('Abandonner les modifications non publiées et recharger GitHub ?')) return;
   setBusy(true, 'Rechargement depuis GitHub…');
@@ -1491,16 +1576,15 @@ async function reloadFromGitHub() {
 }
 
 function initialize() {
-  try {
-    const saved = JSON.parse(localStorage.getItem('asAdminRepo') || '{}');
-    if (saved.owner) $('#ownerInput').value = saved.owner;
-    if (saved.repo) $('#repoInput').value = saved.repo;
-    if (saved.branch) $('#branchInput').value = saved.branch;
-  } catch { /* rien */ }
-  const sessionToken = sessionStorage.getItem('asAdminToken');
-  if (sessionToken) $('#tokenInput').value = sessionToken;
-
-  $('#loginForm').addEventListener('submit', event => { event.preventDefault(); connect(); });
+  sessionStorage.removeItem('asAdminToken');
+  $('#loginForm').addEventListener('submit',submitAccess);
+  $('#verifyForm').addEventListener('submit',submitAccess);
+  $('#switchSetup').onclick=()=>resetAccess(!setupMode);
+  $('#restart').onclick=()=>resetAccess(setupMode);
+  $('#repoForm').onsubmit=connect;
+  $('#toDecor').onclick=()=>setActiveTab('decor');
+  $('#mobileExit').onclick=logout;
+  setActiveTab('dashboard');
   $('#logoutButton').addEventListener('click', logout);
   $('#publishButton').addEventListener('click', () => saveRepositoryData());
   $('#reloadButton').addEventListener('click', reloadFromGitHub);
