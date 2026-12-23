@@ -102,10 +102,6 @@ footer{margin-top:0}
   .item-name{word-break:normal}
 }
 @media(max-width:370px){.bar .mark span{font-size:16px}.bar .action{font-size:12px;padding-inline:9px}.bar .mark img{width:42px}}
-@media(prefers-reduced-motion:no-preference){
-  [data-screen]:not([hidden]){animation:appear .2s ease-out}
-  @keyframes appear{from{opacity:.55}to{opacity:1}}
-}
 .scene{overflow:hidden;position:relative;pointer-events:none}
 .scene:before{content:"";position:absolute;inset:0;margin:auto;min-width:100%;min-height:100%;width:100%;aspect-ratio:3/2;background:url("prestations.webp") var(--pos) / 202% 202% no-repeat}
 .offers article:nth-child(1){--pos:0 0}
@@ -138,4 +134,83 @@ body[data-view="accueil"] #landing,body[data-view="services"] #landing{backgroun
   .bar .action{white-space:nowrap}
   #suggestions{max-height:34svh}
   #contact,#devis{scroll-margin-top:78px}
+}
+
+/* Motion is decorative. All screens remain usable without it. */
+@keyframes riseIn{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes inkIn{
+  from{clip-path:inset(0 100% 0 0)}
+  to{clip-path:inset(0)}
+}
+@keyframes traceAccent{
+  from{stroke-dasharray:900;stroke-dashoffset:900}
+  to{stroke-dasharray:900;stroke-dashoffset:0}
+}
+@keyframes settleDrawing{
+  from{opacity:0;transform:translateY(-42%) rotate(var(--angle))}
+  to{opacity:1;transform:translateY(-50%) rotate(0)}
+}
+@keyframes tabPop{
+  0%{transform:scale(.85)}
+  55%{transform:scale(1.13) translateY(-2px)}
+  100%{transform:scale(1)}
+}
+@keyframes underlineIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes suggestIn{from{opacity:0;transform:translateY(-6px)}}
+@keyframes cardIn{from{opacity:0;translate:0 18px}}
+@media(prefers-reduced-motion:no-preference){
+  :root{--ease-out:cubic-bezier(.2,.8,.25,1)}
+  #accueil .kicker,#accueil h1,#accueil p,#heroSearch,#homeOffers .shelfTitle{
+    animation:riseIn .45s var(--ease-out) backwards
+  }
+  #accueil h1{animation-delay:60ms}
+  #accueil h1 span{animation:inkIn .55s 160ms var(--ease-out) backwards}
+  #accueil p{animation-delay:160ms}
+  #heroSearch{animation-delay:210ms}
+  #homeOffers .shelfTitle{animation-delay:250ms}
+  .laundry{--angle:-6deg}.sofa{--angle:6deg}
+  #accueil .plan{animation:settleDrawing .8s var(--ease-out) backwards}
+  #accueil .accent{animation:traceAccent 1.15s .22s var(--ease-out) backwards}
+  .offers article{
+    animation:cardIn .46s calc(var(--start,60ms) + var(--lag,0ms)) var(--ease-out) backwards;
+    transition:transform .26s var(--ease-out),border-color .22s,box-shadow .25s
+  }
+  #homeOffers{--start:270ms}
+  .offers article:nth-child(2){--lag:65ms}
+  .offers article:nth-child(3){--lag:130ms}
+  .offers article:nth-child(4){--lag:195ms}
+  .offers a:after{transition:transform .24s var(--ease-out)}
+  #links a,.tab,.portfolio-tab,.action,.qty button,.submit,.mail-submit{
+    transition:transform .18s var(--ease-out),background-color .2s,color .2s,box-shadow .2s
+  }
+  #links a.current:after{animation:underlineIn .28s var(--ease-out)}
+  #links a.current svg,.tab.active svg{animation:tabPop .36s var(--ease-out)}
+  #services .shelfTitle,#devis .shelfTitle,#categoryTabs,#objectsSection,
+  #contact>div,#portefeuille .section-title,.portfolio-panel.active,
+  body[data-view=panier] #coordonnees{animation:riseIn .34s var(--ease-out) backwards}
+  #categoryTabs,#contact .mail-form-card{animation-delay:65ms}
+  #objectsSection{animation-delay:110ms}
+  #suggestions:not([hidden]){animation:suggestIn .18s var(--ease-out)}
+  .lookup{transition:box-shadow .22s}
+  .action:active,.qty button:enabled:active,.tab:active,.submit:active,.mail-submit:active{transform:scale(.94)}
+  .in-view{animation:riseIn .45s var(--ease-out) backwards}
+  @media(hover:hover) and (pointer:fine){
+    .offers article:hover,.offers article:focus-within{transform:translateY(-5px);box-shadow:0 14px 28px #42162419}
+    .offers article:hover a:after,.offers article:focus-within a:after{transform:translateX(4px)}
+    .qty button:enabled:hover:not(:active){transform:scale(1.09)}
+    .action:hover:not(:active),.submit:hover:not(:active),.mail-submit:hover:not(:active){transform:translateY(-2px)}
+  }
+}
+.cart-flight{
+  position:fixed;z-index:150;pointer-events:none;display:grid;place-items:center;
+  width:28px;height:28px;border-radius:50%;background:var(--red);color:white;
+  font-size:14px;font-weight:800;box-shadow:0 3px 14px #9f092946
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .cart-flight{display:none}
+  .offers article:hover .scene,#links a:active,.offers article:active,.action:active{transform:none}
 }

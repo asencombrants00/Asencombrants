@@ -621,7 +621,7 @@ html { scroll-behavior: smooth; }
 @media(max-width:359px){.offers{grid-template-columns:1fr}}
 </style><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AS Encombrants">
-<link rel="stylesheet" href="app.css?v=1"></head><body data-view="accueil">
+<link rel="stylesheet" href="app.css?v=2"></head><body data-view="accueil">
 <div class="top"><div class="wrap bar">
 <a href="#accueil" class="mark"><img src="favicon-192x192.png" alt="AS Encombrants"><span aria-hidden="true"><b>AS</b> Encombrants</span></a>
 <nav id="links" aria-label="Navigation principale"><a href="#accueil"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg>Accueil</a><a href="#services"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Prestations</a><a href="#devis"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6M9 12h6M9 16h2"/></svg>Devis</a><a href="#portefeuille"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8a1 1 0 1 0 0 .1"/></svg>Réalisations</a><a href="#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4q0 3-5 2A19 19 0 0 1 3 8q-1-5 2-5"/></svg>Contact</a></nav>
@@ -880,7 +880,11 @@ document.querySelectorAll('[data-subject]').forEach(link=>{
   };
 });
 
-function renderCategories() { const categories = ["Tous", ...new Set(items.map(item => item.category))]; categoryTabs.innerHTML = categories.map(category => ` <button type="button" class="tab ${(serviceCategories.length ? serviceCategories.includes(category) : category === activeCategory) ? "active" : ""}" aria-pressed="${(serviceCategories.length ? serviceCategories.includes(category) : category===activeCategory)}" data-category="${escapeHtml(category)}">${icon(category)}<span>${labels[category]?.[0]||escapeHtml(category)}</span></button> `).join(""); document.querySelectorAll(".tab").forEach(tab => { tab.addEventListener("click", () => { serviceCategories=[];activeCategory=tab.dataset.category;searchInput.value="";categoryTabs.querySelectorAll("button").forEach(b=>{b.classList.toggle("active",b===tab);b.setAttribute("aria-pressed",b===tab)});itemsGrid.scrollTop=0;renderItems(); }); }); } function fold(text){return text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
+function renderCategories() { const categories = ["Tous", ...new Set(items.map(item => item.category))]; categoryTabs.innerHTML = categories.map(category => ` <button type="button" class="tab ${(serviceCategories.length ? serviceCategories.includes(category) : category === activeCategory) ? "active" : ""}" aria-pressed="${(serviceCategories.length ? serviceCategories.includes(category) : category===activeCategory)}" data-category="${escapeHtml(category)}">${icon(category)}<span>${labels[category]?.[0]||escapeHtml(category)}</span></button> `).join(""); document.querySelectorAll(".tab").forEach(tab => { tab.addEventListener("click", () => { serviceCategories=[];activeCategory=tab.dataset.category;searchInput.value="";categoryTabs.querySelectorAll("button").forEach(b=>{b.classList.toggle("active",b===tab);b.setAttribute("aria-pressed",b===tab)});itemsGrid.scrollTop=0;renderItems();
+ if(motionAllowed.matches && itemsGrid.animate){
+   itemsGrid.animate([{opacity:.55,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:210,easing:'ease-out'});
+ }
+ }); }); } function fold(text){return text.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase()}
 function renderItems() {
  const query = searchTerm();
  clearFilter.hidden = !query && !serviceCategories.length && activeCategory==='Tous';
@@ -1406,6 +1410,7 @@ async function initializeSite() {
   initDirectMailForm();
   renderCategories(); renderItems(); updateSummary();
   await loadSiteData();
+  revealSections();
   
   
   renderCategories();
@@ -1415,6 +1420,63 @@ async function initializeSite() {
   showMailSuccess();
 }
 route();
+// Take the starting position before the catalogue rebuilds the quantity controls.
+const motionAllowed = matchMedia('(prefers-reduced-motion: no-preference)');
+function animateCartChange(event){
+  if(!motionAllowed.matches || !Element.prototype.animate) return;
+  const button = event.target.closest('[data-action], [data-step], #suggestions button');
+  if(!button || button.disabled) return;
+  const from = button.getBoundingClientRect();
+  const badge = document.getElementById('navQty');
+  const before = badge.textContent;
+  requestAnimationFrame(()=>{
+    if(before===badge.textContent || !motionAllowed.matches) return;
+    const added = Number(badge.textContent)>Number(before);
+    const to = badge.getBoundingClientRect();
+    const x = from.left + from.width/2;
+    const y = from.top + from.height/2;
+    const dx = to.left + to.width/2 - x;
+    const dy = to.top + to.height/2 - y;
+    const fly = added && dy < -65;
+    if(fly){
+      const token=document.createElement('span');
+      token.className='cart-flight';
+      token.setAttribute('aria-hidden','true');
+      token.textContent='+1';
+      token.style.left=(x-14)+'px';
+      token.style.top=(y-14)+'px';
+      document.body.append(token);
+      const flight=token.animate([
+        {transform:'scale(.7)',opacity:0},
+        {transform:'translateY(-16px) scale(1)',opacity:1,offset:.12},
+        {transform:'translate('+dx*.45+'px,'+dy*.68+'px)',opacity:1,offset:.55},
+        {transform:'translate('+dx+'px,'+dy+'px) scale(.5)',opacity:0}
+      ],{duration:420,easing:'cubic-bezier(.3,.1,.4,1)'});
+      flight.onfinish=flight.oncancel=()=>token.remove();
+    }
+    for(const counter of [badge,document.getElementById('summaryQty')]){
+      counter.animate([{transform:'scale(1)'},{transform:added?'scale(1.35)':'scale(.8)'},{transform:'scale(1)'}],
+        {duration:300,delay:fly && counter===badge ? 340 : 0});
+    }
+    document.getElementById('totalPrice').animate([
+      {transform:'translateY(3px)',opacity:.65},{transform:'translateY(0)',opacity:1}
+    ],{duration:240,easing:'ease-out'});
+  });
+}
+document.addEventListener('click',animateCartChange,true);
+function revealSections(){
+  if(!('IntersectionObserver' in window)) return;
+  const reveal = new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      if(!entry.isIntersecting) continue;
+      if(motionAllowed.matches) entry.target.classList.add('in-view');
+      reveal.unobserve(entry.target);
+    }
+  },{threshold:.08});
+  document.querySelectorAll('#presentation .duo, #coordonnees, #coordonnees + .card, .portfolio-media-card')
+    .forEach(element=>reveal.observe(element));
+}
+
 document.addEventListener('DOMContentLoaded',initializeSite); </script> <!--Start of Tawk.to Script-->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
