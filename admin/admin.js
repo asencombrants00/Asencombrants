@@ -1451,7 +1451,7 @@ async function sendQuoteToClient() {
   }
 }
 
-let adminSession='', expiry=0, challengeId='', setupMode=false;
+let adminSession='', expiry=0;
 const authStatus=(message,type='')=>setStatus($('#loginStatus'),message,type);
 async function adminApi(payload){
   const res=await fetch(window.AS_DECOR_URL,{method:'POST',cache:'no-store',credentials:'omit',
@@ -1463,66 +1463,61 @@ async function adminApi(payload){
   }
   return body;
 }
-function resetAccess(setup){
-  setupMode=setup;
-  challengeId='';
-  $('#loginForm').hidden=false;
-  $('#verifyForm').hidden=true;
-  $('#verifyForm').reset();
-  $('#ownerPass').value='';
-  $('#passwordRow').hidden=setup;
-  $('#ownerPass').required=!setup;
-  $('#accessTitle').textContent=setup?'Première connexion':'Connexion';
-  $('#accessHelp').textContent=setup?'Confirmez votre adresse propriétaire pour créer votre mot de passe.':'Saisissez vos identifiants pour recevoir votre code par e-mail.';
-  $('#switchSetup').textContent=setup?'J’ai déjà un mot de passe':'Première connexion';
-  $('.login-card').classList.remove('verify');
-  authStatus('');
+let setupMode=false;
+const privateLink=location.hash.slice(1);
+if(location.search)history.replaceState(null,'',location.pathname+location.hash);
+async function prepareAccess(){
+  if(!/^[a-f0-9]{48}$/.test(privateLink))return;
+  $('#accessHelp').textContent='Vérification du lien…';
+  try{
+    const result=await adminApi({action:'access',link:privateLink});
+    setupMode=result.setup;
+    $('#accessTitle').textContent=setupMode?'Créer mon mot de passe':'Connexion';
+    $('#accessHelp').textContent=setupMode?'Choisissez un mot de passe unique de 15 caractères minimum. Conservez votre lien privé dans vos favoris.':'Entrez votre mot de passe pour accéder à la console.';
+    $('#ownerPass').autocomplete=setupMode?'new-password':'current-password';
+    $('#confirmRow').hidden=!setupMode;
+    $('#confirmPass').required=setupMode;
+    $('#start').textContent=setupMode?'Créer et ouvrir la console →':'Ouvrir la console →';
+    $('#loginForm').hidden=false;
+  }catch(e){$('#accessHelp').textContent='Impossible de valider ce lien. Vérifiez votre adresse privée et réessayez.'}
 }
 async function submitAccess(event){
   event.preventDefault();
-  const btn=event.target.querySelector('.primary');
-  btn.disabled=true;
+  const password=$('#ownerPass').value;
+  if(setupMode && password!==$('#confirmPass').value){
+    authStatus('Les mots de passe ne correspondent pas.','error');
+    return;
+  }
+  $('#start').disabled=true;
   authStatus('Vérification en cours…');
   try{
-    if(event.target.id==='loginForm'){
-      const setup=setupMode;
-      const result=await adminApi({action:'start',email:$('#ownerMail').value.trim(),password:$('#ownerPass').value,setup});
-      if(setup!==setupMode)return;
-      challengeId=result.challenge;
-      $('#loginForm').hidden=true;
-      $('#verifyForm').hidden=false;
-      $('#newPassRow').hidden=!setup;
-      $('#newPass').required=setup;
-      $('#accessTitle').textContent='Vérifiez votre boîte mail';
-      $('#accessHelp').textContent='Saisissez le code à 8 chiffres reçu sur votre adresse propriétaire. Il est valable 10 minutes.';
-      $('#finishLogin').textContent=setup?'Créer mon mot de passe':'Ouvrir la console';
-      $('.login-card').classList.add('verify');
-      $('#ownerCode').focus();
-      authStatus('');
-    }else{
-      const result=await adminApi({action:'verify',challenge:challengeId,code:$('#ownerCode').value,password:$('#newPass').value});
-      resetAccess(false);
-      if(result.created){authStatus('Mot de passe créé. Connectez-vous pour accéder à la console.','success');return}
-      if(!result.session || !result.expires)throw Error('Session indisponible.');
-      adminSession=result.session;
-      expiry=result.expires;
-      await openConsole();
-    }
+    const result=await adminApi({action:setupMode?'create':'login',link:privateLink,password});
+    if(!result.session||!result.expires)throw Error('Session indisponible.');
+    adminSession=result.session;
+    expiry=result.expires;
+    $('#loginForm').reset();
+    await openConsole();
   }catch(e){authStatus(e.message,'error')}
-  finally{btn.disabled=false;$('#ownerPass').value=''}
+  finally{$('#start').disabled=false}
 }
 function lockAdmin(){
   adminSession='';
   state.token='';
   clearDirty();
   $('#appView').classList.add('hidden');
-  location.replace(location.pathname+'?connexion');
+  location.reload();
 }
 async function logout(){
   if(state.dirty && !confirm('Quitter sans publier vos modifications ?'))return;
   try{await adminApi({action:'logout'})}finally{lockAdmin()}
 }
 async function openConsole(){
+  for(const src of ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2", "https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js", "https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"]){
+    const lib=document.createElement('script');
+    lib.async=false;
+    lib.src=src;
+    document.head.append(lib);
+  }
   state.owner='asencombrants00';
   state.repo='Asencombrants';
   state.branch='main';
@@ -1578,9 +1573,7 @@ async function reloadFromGitHub() {
 function initialize() {
   sessionStorage.removeItem('asAdminToken');
   $('#loginForm').addEventListener('submit',submitAccess);
-  $('#verifyForm').addEventListener('submit',submitAccess);
-  $('#switchSetup').onclick=()=>resetAccess(!setupMode);
-  $('#restart').onclick=()=>resetAccess(setupMode);
+  prepareAccess();
   $('#repoForm').onsubmit=connect;
   $('#toDecor').onclick=()=>setActiveTab('decor');
   $('#mobileExit').onclick=logout;

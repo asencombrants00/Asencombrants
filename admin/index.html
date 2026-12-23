@@ -24,23 +24,15 @@
     </div>
     <section class="login-card">
       <div class="lock"><svg viewBox="0 0 24 24" width="27" height="27" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="10" width="16" height="12" rx="4"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v4"/></svg></div>
-      <div class="steps" aria-hidden="true"><i></i><i></i></div>
-      <h2 id="accessTitle">Connexion</h2>
-      <p id="accessHelp">Saisissez vos identifiants pour recevoir votre code par e-mail.</p>
-      <form id="loginForm" class="stack">
-        <label>Adresse e-mail<input id="ownerMail" type="email" autocomplete="username" required></label>
-        <label id="passwordRow">Mot de passe<input id="ownerPass" type="password" maxlength="128" autocomplete="current-password" required></label>
-        <button id="start" class="button primary">Recevoir mon code →</button>
-        <button type="button" class="subtle" id="switchSetup">Première connexion</button>
-      </form>
-      <form id="verifyForm" class="stack" hidden>
-        <label>Code reçu par e-mail<input id="ownerCode" type="text" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code" placeholder="00000000" required></label>
-        <label id="newPassRow" hidden>Créer mon mot de passe<input type="password" id="newPass" autocomplete="new-password" minlength="14" maxlength="128"><small>Au moins 14 caractères</small></label>
-        <button class="button primary" id="finishLogin">Ouvrir la console</button>
-        <button type="button" class="subtle" id="restart">Recommencer</button>
+      <h2 id="accessTitle">Accès privé</h2>
+      <p id="accessHelp">Utilisez votre lien personnel pour ouvrir cette page.</p>
+      <form id="loginForm" class="stack" hidden method="post">
+        <label>Mot de passe<input id="ownerPass" type="password" minlength="15" maxlength="128" autocomplete="current-password" required></label>
+        <label id="confirmRow" hidden>Confirmer le mot de passe<input id="confirmPass" type="password" minlength="15" maxlength="128" autocomplete="new-password"></label>
+        <button id="start" type="submit" class="button primary">Ouvrir la console →</button>
       </form>
       <div id="loginStatus" class="status" role="status"></div>
-      <p class="access-note">Accès privé · Vérification en deux étapes</p>
+      <p class="access-note">AS Encombrants · Espace propriétaire</p>
     </section>
   </div>
   <div id="appView" class="app-shell hidden">
@@ -249,11 +241,8 @@
     </main>
   </div>
 
-  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
   <script src="../seasonal/config.js?v=1"></script>
   <script src="../seasonal/themes.js?v=1"></script>
-  <script src="admin.js?v=as-console1"></script>
+  <script src="admin.js?v=as-console2"></script>
 </body>
 </html>
