@@ -1189,9 +1189,9 @@ const filmStrip = document.getElementById('filmStrip');
 const filmJump = document.getElementById('filmJump');
 const films = document.getElementById('films');
 const filmCovers = new Map([
-  ['assets/portfolio/dechets-verts/video-1.mp4', ['chantier-0.webp','Déchets verts','0:14']],
-  ['assets/portfolio/cave/1783859924642-1-cave-rochemaure.mp4', ['chantier-1.webp','Cave à Rochemaure','0:13']],
-  ['assets/portfolio/appartement/1783862766047-1-appartement-annonay.mp4', ['chantier-2.webp','Appartement à Annonay','0:16']],
+  ['assets/portfolio/dechets-verts/video-1.mp4', ['chantier-0.webp','Déchets verts','0:14','chantier-0.mp4']],
+  ['assets/portfolio/cave/1783859924642-1-cave-rochemaure.mp4', ['chantier-1.webp','Cave à Rochemaure','0:13','chantier-1.mp4']],
+  ['assets/portfolio/appartement/1783862766047-1-appartement-annonay.mp4', ['chantier-2.webp','Appartement à Annonay','0:16','chantier-2.mp4']],
   ['assets/portfolio/jardin-exterieur/1783865074364-1-chantier-saint-rambert-d-albon.mp4', ['chantier-3.webp','Jardin à Albon','0:06']]
 ]);
 function closeFilm(){
@@ -1216,7 +1216,7 @@ filmJump.onclick=()=>{
 function openFilm(src,title){
   document.getElementById('filmTitle').textContent=title;
   filmError.hidden=true;
-  filmVideo.src=src;
+  filmVideo.src=filmCovers.get(src)?.[3] || src;
   filmPlayer.showModal();
   filmVideo.play().catch(()=>{ /* Native controls remain available if playback requires a second tap. */ });
 }
@@ -1291,8 +1291,8 @@ function renderPortfolio(categories = []) {
         const src = escapeHtml(normalizeMediaSrc(file.src));
         const label = escapeHtml(file.label || (file.type === 'video' ? 'Vidéo' : 'Photo'));
         if (file.type === 'video') {
-          const poster = filmCovers.get(normalizeMediaSrc(file.src))?.[0];
-          return `<figure class="portfolio-media-card" data-label="${label}"><video controls playsinline preload="none" ${poster ? 'poster="'+poster+'"' : ''}><source src="${src}">Votre navigateur ne permet pas de lire cette vidéo.</video></figure>`;
+          const [poster,,,compatible] = filmCovers.get(normalizeMediaSrc(file.src)) || [];
+          return `<figure class="portfolio-media-card" data-label="${label}"><video controls playsinline preload="none" ${poster ? 'poster="'+poster+'"' : ''}><source src="${compatible || src}">Votre navigateur ne permet pas de lire cette vidéo.</video></figure>`;
         }
         return `<figure class="portfolio-media-card" data-label="${label}"><img loading="lazy" src="${src}" alt="${escapeHtml(file.alt || project.title || category.title)}"></figure>`;
       }).join('');
