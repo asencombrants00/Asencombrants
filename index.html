@@ -621,7 +621,7 @@ html { scroll-behavior: smooth; }
 @media(max-width:359px){.offers{grid-template-columns:1fr}}
 </style><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="AS Encombrants">
-<link rel="stylesheet" href="app.css?v=2"></head><body data-view="accueil">
+<link rel="stylesheet" href="app.css?v=3"></head><body data-view="accueil">
 <div class="top"><div class="wrap bar">
 <a href="#accueil" class="mark"><img src="favicon-192x192.png" alt="AS Encombrants"><span aria-hidden="true"><b>AS</b> Encombrants</span></a>
 <nav id="links" aria-label="Navigation principale"><a href="#accueil"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg>Accueil</a><a href="#services"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>Prestations</a><a href="#devis"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h14v18l-3-2-4 2-4-2-3 2ZM9 8h6M9 12h6M9 16h2"/></svg>Devis</a><a href="#portefeuille"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM3 17l6-6 4 4 3-3 5 5M16 8a1 1 0 1 0 0 .1"/></svg>Réalisations</a><a href="#contact"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2c1 3 3 5 6 6l2-3 5 2v4q0 3-5 2A19 19 0 0 1 3 8q-1-5 2-5"/></svg>Contact</a></nav>
@@ -631,7 +631,11 @@ html { scroll-behavior: smooth; }
 <section id="accueil" data-screen><svg class="plan laundry" aria-hidden="true" viewBox="0 0 340 270"><g transform="rotate(-10 150 140)"><path d="M47 48h146v184H47zM47 48l30-18h144l-28 18m0 184 28-23V30M47 86h146M57 58h49v17H57zM65 65h33M152 59h31v14h-31zM58 218h20m94 0h9"/><circle cx="129" cy="66" r="12"/><circle cx="120" cy="148" r="52"/><circle cx="120" cy="148" r="39"/><path class="accent" d="M89 182a46 46 0 1 1 76-40M130 57v7m30 2h13"/><path d="M93 137q22-22 49-9m-45 19q17-16 30-12"/></g><g fill="#131315"><path d="M170 178l44-20 78 9-40 23zM170 178v64l82 14 40-28v-61l-40 23zM252 190v66"/><path class="accent" d="M203 183v17l15 2v-17l43-22-15-1z"/><path d="M229 242v-19m-5 5 5-6 5 8M196 239h19"/></g><path d="M10 250h123M35 263h68M24 38h45m-26-12v32" stroke-dasharray="4 5"/></svg>
 <svg class="plan sofa" aria-hidden="true" viewBox="0 0 340 270"><g transform="rotate(7 165 150)"><path d="M59 139V89q0-24 23-24h83q13 0 13 17v62m0-60q0-19 18-19h81q21 0 21 21v53M72 126V91q0-11 13-11h74q11 0 11 12v45M187 137V92q0-12 12-12h70q16 0 16 15v31M78 164q0-22 18-22h70q12 0 12 13v23m0-22q0-14 14-14h68q20 0 20 24M34 166v35q0 12 11 12h268q11 0 11-12v-35M49 214v16h16l4-16m221 0 4 16h15v-16"/><path class="accent" d="M79 178v-24a26 26 0 1 0-48 14M79 178h201v-24a26 26 0 1 1 48 14"/><path d="M41 155q0-15 14-15t14 15v33h221v-33q0-15 14-15t14 15M97 108h8m-4-4v8m141-4h8m-4-4v8"/></g><path d="M27 243h230m-175 9h70M206 36h93m-20-19v38" stroke-dasharray="5 6"/></svg><div class="wrap">
 <div class="kicker"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0"/></svg> Intervention en Rhône-Alpes</div>
-<h1>Besoin de faire du vide ?<span>On débarrasse.</span></h1><p>Choisissez vos objets et obtenez une estimation gratuite en direct.</p></div></section><div id="storefront"><div id="heroSearch"><div class="lookup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="searchInput" autocomplete="off" type="search" aria-label="Rechercher un objet" placeholder="Canapé, frigo, lit…"><button type="button" class="action" id="find">Rechercher</button><div id="suggestions" hidden></div></div>
+<h1>Besoin de faire du vide ?<span>On débarrasse.</span></h1><p>Choisissez vos objets et obtenez une estimation gratuite en direct.</p>
+<div class="heroActions">
+  <a class="action quoteLink" href="#devis">Demander un devis <span aria-hidden="true">→</span></a>
+  <button type="button" id="filmJump" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4Z" fill="currentColor"/></svg>Voir les vidéos</button>
+</div></div></section><div id="storefront"><div id="heroSearch"><div class="lookup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="searchInput" autocomplete="off" type="search" aria-label="Rechercher un objet" placeholder="Canapé, frigo, lit…"><button type="button" class="action" id="find">Rechercher</button><div id="suggestions" hidden></div></div>
 </div>
 <section class="wrap" id="homeOffers" data-screen>
 <div class="shelfTitle"><h2>Nos prestations</h2><a href="#services">Tout voir →</a></div>
@@ -640,6 +644,19 @@ html { scroll-behavior: smooth; }
 <article><div class="scene" aria-hidden="true"></div><a href="#envoyer-mail" data-subject="Débarras complet">Débarras complet</a></article>
 <article><div class="scene" aria-hidden="true"></div><a href="#envoyer-mail" data-subject="Évacuation de déchets verts">Déchets verts</a></article>
 </div></section>
+<section id="films" aria-labelledby="filmHeading" hidden>
+  <div class="wrap">
+    <div class="filmHead">
+      <div><h2 id="filmHeading">Nos chantiers en vidéo</h2></div>
+      <a href="#portefeuille">Toutes les réalisations <span aria-hidden="true">↗</span></a>
+    </div>
+    <div id="filmStrip" tabindex="0" role="group" aria-label="Vidéos des interventions"></div>
+    <div class="filmFooter">
+      <div><h3>À votre tour de faire du vide ?</h3><p>Choisissez vos objets pour obtenir une estimation gratuite.</p></div>
+      <a class="action quoteLink" href="#devis">Demander un devis <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
 <section id="services" data-screen hidden class="wrap" aria-labelledby="servicesTitle">
   <div class="shelfTitle"><h2 id="servicesTitle">Nos prestations</h2><a href="#portefeuille">Nos réalisations ↗</a></div>
   <div class="offers">
@@ -714,6 +731,15 @@ html { scroll-behavior: smooth; }
 </div>
 
 
+<dialog id="filmPlayer" aria-labelledby="filmTitle">
+  <div class="playerTop">
+    <h2 id="filmTitle"></h2>
+    <button type="button" aria-label="Fermer la vidéo" id="closeFilm" autofocus>×</button>
+  </div>
+  <video id="filmVideo" playsinline controls preload="none"></video>
+  <p id="filmError" hidden>Lecture indisponible. <a href="#portefeuille">Voir les réalisations</a></p>
+  <a class="action quoteLink" href="#devis">Demander un devis <span aria-hidden="true">→</span></a>
+</dialog>
 <footer>
  <div class="footer-inner">
   <img class="footer-logo" src="favicon-192x192.png" alt="Logo AS Encombrants">
@@ -1156,6 +1182,89 @@ function normalizeMediaSrc(src) {
   return src.replace(/^\.\//, '');
 }
 
+const filmPlayer = document.getElementById('filmPlayer');
+const filmVideo = document.getElementById('filmVideo');
+const filmError = document.getElementById('filmError');
+const filmStrip = document.getElementById('filmStrip');
+const filmJump = document.getElementById('filmJump');
+const films = document.getElementById('films');
+const filmCovers = new Map([
+  ['assets/portfolio/dechets-verts/video-1.mp4', ['chantier-0.webp','Déchets verts','0:14']],
+  ['assets/portfolio/cave/1783859924642-1-cave-rochemaure.mp4', ['chantier-1.webp','Cave à Rochemaure','0:13']],
+  ['assets/portfolio/appartement/1783862766047-1-appartement-annonay.mp4', ['chantier-2.webp','Appartement à Annonay','0:16']],
+  ['assets/portfolio/jardin-exterieur/1783865074364-1-chantier-saint-rambert-d-albon.mp4', ['chantier-3.webp','Jardin à Albon','0:06']]
+]);
+function closeFilm(){
+  if(filmPlayer.open) filmPlayer.close();
+}
+document.getElementById('closeFilm').onclick=closeFilm;
+filmPlayer.addEventListener('click',event=>{
+  if(event.target===filmPlayer || event.target.closest('a')) closeFilm();
+});
+filmPlayer.addEventListener('close',()=>{
+  filmVideo.pause();
+  filmVideo.removeAttribute('src');
+  filmVideo.load();
+});
+filmVideo.addEventListener('error',()=>{
+  if(filmPlayer.open) filmError.hidden=false;
+});
+filmJump.onclick=()=>{
+  filmStrip.focus({preventScroll:true});
+  films.scrollIntoView({block:'start',behavior:motionAllowed.matches?'smooth':'auto'});
+};
+function openFilm(src,title){
+  document.getElementById('filmTitle').textContent=title;
+  filmError.hidden=true;
+  filmVideo.src=src;
+  filmPlayer.showModal();
+  filmVideo.play().catch(()=>{ /* Native controls remain available if playback requires a second tap. */ });
+}
+function renderFilms(categories){
+  const clips = [];
+  for(const category of categories){
+    for(const project of category.projects || []){
+      if(project.visible===false) continue;
+      const file=project.media?.find(m=>m.type==='video' && m.src && m.visible!==false);
+      if(!file) continue;
+      const src=normalizeMediaSrc(file.src);
+      const [poster,title,duration]=filmCovers.get(src) || [null,project.title || category.title,null];
+      clips.push({src,poster,title,duration});
+      break;
+    }
+  }
+  filmStrip.replaceChildren();
+  for(const {src,poster,title,duration} of clips.slice(0,4)){
+    const card=document.createElement('button');
+    card.type='button';
+    card.className='filmCard';
+    card.setAttribute('aria-label','Lire la vidéo • '+title+(duration?' • '+duration:''));
+    if(poster){
+      const cover=document.createElement('img');
+      cover.src=poster;
+      cover.alt='';
+      cover.loading='lazy';
+      card.append(cover);
+    }
+    const play=document.createElement('span');
+    play.className='filmPlay';
+    play.setAttribute('aria-hidden','true');
+    const caption=document.createElement('span');
+    caption.className='filmCaption';
+    caption.textContent=title;
+    card.append(play,caption);
+    if(duration){
+      const time=document.createElement('span');
+      time.className='filmTime';
+      time.textContent=duration;
+      card.append(time);
+    }
+    card.onclick=()=>openFilm(src,title);
+    filmStrip.append(card);
+  }
+  films.hidden=filmJump.hidden=!clips.length;
+}
+
 function renderPortfolio(categories = []) {
   const root = document.getElementById('portfolioDynamicRoot');
   if (!root) return;
@@ -1163,6 +1272,7 @@ function renderPortfolio(categories = []) {
     .filter(category => category.visible !== false && category.projects?.some(p=>p.media?.length))
     .sort((a, b) => Number(a.order || 0) - Number(b.order || 0));
 
+  renderFilms(visibleCategories);
   if (!visibleCategories.length) {
     root.innerHTML = '<div class="portfolio-empty">Aucune réalisation publiée pour le moment.</div>';
     return;
@@ -1181,7 +1291,8 @@ function renderPortfolio(categories = []) {
         const src = escapeHtml(normalizeMediaSrc(file.src));
         const label = escapeHtml(file.label || (file.type === 'video' ? 'Vidéo' : 'Photo'));
         if (file.type === 'video') {
-          return `<figure class="portfolio-media-card" data-label="${label}"><video controls playsinline preload="metadata"><source src="${src}">Votre navigateur ne permet pas de lire cette vidéo.</video></figure>`;
+          const poster = filmCovers.get(normalizeMediaSrc(file.src))?.[0];
+          return `<figure class="portfolio-media-card" data-label="${label}"><video controls playsinline preload="none" ${poster ? 'poster="'+poster+'"' : ''}><source src="${src}">Votre navigateur ne permet pas de lire cette vidéo.</video></figure>`;
         }
         return `<figure class="portfolio-media-card" data-label="${label}"><img loading="lazy" src="${src}" alt="${escapeHtml(file.alt || project.title || category.title)}"></figure>`;
       }).join('');
@@ -1228,6 +1339,7 @@ function initPortfolioTabs() {
   if (!tabs.length || !panels.length) return;
 
   function showPortfolioPanel(panelName) {
+    document.querySelectorAll("#portefeuille video").forEach(video=>video.pause());
     tabs.forEach(tab => tab.classList.toggle("active", tab.dataset.portfolioTab === panelName));
     panels.forEach(panel => panel.classList.toggle("active", panel.dataset.portfolioPanel === panelName));
   }
@@ -1252,6 +1364,7 @@ function showPage(target) {
   const page = Object.hasOwn(pages,target) ? target : Object.hasOwn(aliases,target) ? aliases[target] : 'accueil';
   const [title,...visible] = pages[page];
   closeSuggestions();
+  if(page!=='accueil') closeFilm();
   document.body.dataset.view = page;
   document.title = page==='accueil' ? 'AS Encombrants | Débarras en Rhône-Alpes' : title+' | AS Encombrants';
   for(const panel of document.querySelectorAll('[data-screen]')) panel.hidden = !visible.includes(panel.id);
@@ -1473,7 +1586,7 @@ function revealSections(){
       reveal.unobserve(entry.target);
     }
   },{threshold:.08});
-  document.querySelectorAll('#presentation .duo, #coordonnees, #coordonnees + .card, .portfolio-media-card')
+  document.querySelectorAll('.filmCard, #presentation .duo, #coordonnees, #coordonnees + .card, .portfolio-media-card')
     .forEach(element=>reveal.observe(element));
 }
 
